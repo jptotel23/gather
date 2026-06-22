@@ -1,0 +1,23 @@
+-- Gather — Seed data (run after schema.sql)
+-- Note: Items reference real Unsplash photos so they render immediately
+
+insert into public.profiles (id, username, full_name, avatar_url, bio, location) values
+  ('d8a7b9c0-1111-4000-8000-000000000001', 'sarah_j', 'Sarah Johnson', 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200', 'Vintage hunter & curator', 'San Francisco, CA'),
+  ('d8a7b9c0-1111-4000-8000-000000000002', 'mike_c', 'Mike Chen', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200', 'Tech enthusiast', 'Oakland, CA'),
+  ('d8a7b9c0-1111-4000-8000-000000000003', 'alex_r', 'Alex Rivera', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200', 'Artist & collector', 'Berkeley, CA')
+on conflict (id) do nothing;
+
+insert into public.items (id, seller_id, title, description, price, condition, category, location, images, status) values
+  ('a1b2c3d4-0001-4000-8000-000000000001', 'd8a7b9c0-1111-4000-8000-000000000001', 'Vintage Leather Jacket', 'Genuine leather, size M, excellent condition. Minor wear on cuffs.', 120.00, 'good', 'clothing', 'San Francisco, CA', '{https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600,https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600}', 'active'),
+  ('a1b2c3d4-0002-4000-8000-000000000002', 'd8a7b9c0-1111-4000-8000-000000000001', 'Mid-Century Desk Lamp', 'Working condition, original shade. 1960s starburst design.', 85.00, 'good', 'home', 'San Francisco, CA', '{https://images.unsplash.com/photo-1507473885765-e6ed7f5b0c43?w=600}', 'active'),
+  ('a1b2c3d4-0003-4000-8000-000000000003', 'd8a7b9c0-1111-4000-8000-000000000001', 'Canon AE-1 Film Camera', 'Classic 35mm SLR. Light seals replaced. Includes 50mm f/1.8 lens.', 250.00, 'good', 'electronics', 'San Francisco, CA', '{https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600}', 'active'),
+  ('a1b2c3d4-0004-4000-8000-000000000004', 'd8a7b9c0-1111-4000-8000-000000000002', 'iPhone 15 Pro Max 256GB', 'Natural Titanium. Used 6 months, flawless condition. Comes with original box.', 999.00, 'like_new', 'electronics', 'Oakland, CA', '{https://images.unsplash.com/photo-1696446702183-1b4cc50e1f4a?w=600,https://images.unsplash.com/photo-1696446702183-1b4cc50e1f4a?w=600}', 'active'),
+  ('a1b2c3d4-0005-4000-8000-000000000005', 'd8a7b9c0-1111-4000-8000-000000000002', 'MacBook Pro 14" M3 Pro', '18GB RAM, 512GB SSD. 89% battery health. Apple Care until Dec 2025.', 1800.00, 'like_new', 'electronics', 'Oakland, CA', '{https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600}', 'active'),
+  ('a1b2c3d4-0006-4000-8000-000000000006', 'd8a7b9c0-1111-4000-8000-000000000002', 'Yamaha FG800 Acoustic Guitar', 'Great starter guitar. Minor scratches on back. Includes hard case.', 200.00, 'good', 'other', 'Oakland, CA', '{https://images.unsplash.com/photo-1525201548942-d8732f6617a0?w=600}', 'active'),
+  ('a1b2c3d4-0007-4000-8000-000000000007', 'd8a7b9c0-1111-4000-8000-000000000003', 'Handwoven Wall Tapestry', 'Wool and cotton, 4x5 ft. Natural dyes. Made by local artisan.', 180.00, 'new', 'home', 'Berkeley, CA', '{https://images.unsplash.com/photo-1613061527119-56ad38b11e5b?w=600}', 'active'),
+  ('a1b2c3d4-0008-4000-8000-000000000008', 'd8a7b9c0-1111-4000-8000-000000000003', 'Set of 4 Ceramic Mugs', 'Hand-thrown stoneware. Each unique. Dishwasher safe.', 65.00, 'new', 'home', 'Berkeley, CA', '{https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600}', 'active'),
+  ('a1b2c3d4-0009-4000-8000-000000000009', 'd8a7b9c0-1111-4000-8000-000000000003', 'Vintage Polaroid Camera', 'Sun 660 Autofocus. Works perfectly. Includes 2 packs of film.', 75.00, 'good', 'electronics', 'Berkeley, CA', '{https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600}', 'active'),
+  ('a1b2c3d4-0010-4000-8000-000000000010', 'd8a7b9c0-1111-4000-8000-000000000001', 'Wool Cashmere Blend Sweater', 'Size S, cream color. Worn twice. Smoke-free home.', 95.00, 'like_new', 'clothing', 'San Francisco, CA', '{https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600}', 'active'),
+  ('a1b2c3d4-0011-4000-8000-000000000011', 'd8a7b9c0-1111-4000-8000-000000000002', 'Sony WH-1000XM5 Headphones', 'Midnight blue. Used lightly. Original accessories included.', 280.00, 'like_new', 'electronics', 'Oakland, CA', '{https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=600}', 'sold'),
+  ('a1b2c3d4-0012-4000-8000-000000000012', 'd8a7b9c0-1111-4000-8000-000000000003', 'Acoustic Guitar Pickup System', 'LR Baggs Anthem. Professional install. Rich, natural sound.', 150.00, 'good', 'other', 'Berkeley, CA', '{https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600}', 'active')
+on conflict (id) do nothing;

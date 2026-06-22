@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Gather",
+    "slug": "gather",
+    "version": "1.0.0",
+    "scheme": "gather",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": { "backgroundColor": "#0A0A0B", "resizeMode": "contain" },
+    "assetBundlePatterns": ["**/*"],
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.gather.app" },
+    "android": { "adaptiveIcon": { "backgroundColor": "#0A0A0B" }, "package": "com.gather.app" },
+    "web": { "bundler": "metro" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-image-picker", { "photosPermission": "Gather needs access to your photos to list items for sale." }]
+    ]
+  }
+}
